@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio — Em Construção</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans para tipografia moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) scale(1.03)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura de grade sutil no fundo */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+
+        /* Estilo suave para campos editáveis na prévia */
+        [contenteditable="true"]:focus {
+            outline: 2px dashed rgba(99, 102, 241, 0.6);
+            outline-offset: 6px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between">
+
+    <!-- Efeitos de luz / Gradientes de fundo -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Grade sutil -->
+        <div class="absolute inset-0 bg-grid-pattern"></div>
+        
+        <!-- Orbes luminosos animados -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] animate-float"></div>
+        <div class="absolute top-1/2 -right-32 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-violet-600/15 rounded-full blur-[120px] animate-float" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Cabeçalho Minimalista -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <!-- Monograma / Logo editável -->
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 p-[1px] shadow-lg shadow-indigo-500/20">
+                <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center font-display font-bold text-sm text-white">
+                    SN
+                </div>
+            </div>
+            <span class="font-display font-semibold text-sm tracking-wide text-slate-300">seunome.dev</span>
+        </div>
+
+        <!-- Indicador de disponibilidade -->
+        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400 bg-slate-900/70 border border-slate-800/80 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 relative"></span>
+            <span>Disponível para novos projetos</span>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 py-10">
+        <div class="w-full max-w-2xl">
+            
+            <!-- Card Principal com Glassmorphism -->
+            <div class="relative rounded-3xl bg-slate-900/45 border border-slate-800/80 backdrop-blur-xl p-7 sm:p-12 shadow-2xl shadow-black/50 overflow-hidden">
+                
+                <!-- Brilho de borda superior -->
+                <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent"></div>
+
+                <!-- Badge de Status -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs sm:text-sm font-medium mb-7">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-400"></span>
+                    </span>
+                    Portfólio em construção
+                </div>
+
+                <!-- Título e Área de Atuação (Editáveis direto na tela para teste ou no código) -->
+                <div class="space-y-3 mb-6">
+                    <h1 contenteditable="true" spellcheck="false" title="Clique para editar seu nome" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Seu Nome Aqui
+                    </h1>
+                    <p contenteditable="true" spellcheck="false" title="Clique para editar sua área de atuação" class="font-display text-lg sm:text-2xl font-semibold bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent inline-block">
+                        Product Designer & Desenvolvedor Full-Stack
+                    </p>
+                </div>
+
+                <!-- Breve Mensagem -->
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-9 max-w-xl">
+                    Estou preparando uma nova casa digital para reunir meus principais estudos de caso, arquiteturas de software e experimentos visuais. Novos projetos e conteúdos exclusivos estão chegando muito em breve.
+                </p>
+
+                <!-- Barra de Progresso Elegante -->
+                <div class="mb-9 p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-slate-800/70">
+                    <div class="flex items-center justify-between text-xs sm:text-sm mb-3">
+                        <span class="text-slate-300 font-medium flex items-center gap-2">
+                            <!-- Ícone de código/engrenagem -->
+                            <svg class="w-4 h-4 text-indigo-400 animate-spin" style="animation-duration: 8s;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Status do desenvolvimento
+                        </span>
+                        <span id="progress-label" class="font-display font-bold text-cyan-300">0%</span>
+                    </div>
+                    
+                    <!-- Trilho da barra -->
+                    <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden p-[1px]">
+                        <div id="progress-bar" 
+                             class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-indigo-500 bg-[length:200%_100%] animate-shimmer transition-all duration-1000 ease-out"
+                             style="width: 0%;"
+                             data-target="78">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between text-[11px] text-slate-500 mt-2.5">
+                        <span>UI/UX & Design System ✓</span>
+                        <span>Curadoria de Cases • Em andamento</span>
+                    </div>
+                </div>
+
+                <!-- Seção de Contato Direto (Formulário rápido via Mailto + Copiar E-mail) -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label for="quick-message" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            Quer conversar antes do lançamento?
+                        </label>
+                    </div>
+
+                    <form id="contact-form" class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <input 
+                                type="text" 
+                                id="quick-message" 
+                                placeholder="Escreva um oi ou ideia de projeto..." 
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3.5 text-sm text-slate-200 placeholder-slate-500 outline-none transition-all"
+                            />
+                        </div>
+                        <button 
+                            type="submit"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 text-white font-medium text-sm shadow-lg shadow-indigo-600/25 hover:shadow-indigo-500/40 transition-all duration-300 active:scale-[0.98] whitespace-nowrap cursor-pointer">
+                            <span>Enviar e-mail</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Atalho alternativo para copiar o endereço de e-mail -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <span>Ou envie direto para:</span>
+                            <button 
+                                type="button" 
+                                id="copy-email-btn"
+                                data-email="contato@seudominio.com"
+                                class="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 font-medium underline decoration-slate-700 underline-offset-4 hover:decoration-cyan-400 transition-colors cursor-pointer"
+                                title="Clique para copiar o e-mail">
+                                <span id="email-display">contato@seudominio.com</span>
+                                <svg class="w-3.5 h-3.5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Feedback visual de cópia (sem usar alert) -->
+                        <span id="copy-feedback" class="text-emerald-400 font-medium opacity-0 transition-opacity duration-300 pointer-events-none">
+                            ✓ E-mail copiado!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Divisor -->
+                <div class="my-8 h-[1px] bg-slate-800/80"></div>
+
+                <!-- Redes Profissionais com Ícones SVG Inline -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span class="text-xs text-slate-400 font-medium">
+                        Enquanto isso, acompanhe meu trabalho:
+                    </span>
+
+                    <div class="flex items-center gap-2.5">
+                        <!-- LinkedIn -->
+                        <a href="https://linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                           class="group flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800/80 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all duration-200">
+                            <svg class="w-4 h-4 fill-current group-hover:text-indigo-400 transition-colors" viewBox="0 0 24 24">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            <span class="text-xs font-medium hidden md:inline">LinkedIn</span>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                           class="group flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800/80 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all duration-200">
+                            <svg class="w-4 h-4 fill-current group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24">
+                                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                            </svg>
+                            <span class="text-xs font-medium hidden md:inline">GitHub</span>
+                        </a>
+
+                        <!-- Behance -->
+                        <a href="https://behance.net/seu-usuario" target="_blank" rel="noopener noreferrer" aria-label="Behance"
+                           class="group flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800/80 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all duration-200">
+                            <svg class="w-4 h-4 fill-current group-hover:text-blue-400 transition-colors" viewBox="0 0 24 24">
+                                <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.7 1.283 2.475 2.758 2.475 1.16 0 1.976-.542 2.28-1.446h2.718zm-7.688-4h4.915c-.105-1.344-.944-2.155-2.378-2.155-1.466 0-2.325.792-2.537 2.155zM8.545 19H1V5h7.243c2.474 0 4.132 1.158 4.132 3.437 0 1.434-.736 2.47-1.918 2.978 1.564.442 2.463 1.662 2.463 3.485 0 2.66-1.908 4.1-4.375 4.1zM4.1 7.64v3.26h3.48c1.142 0 1.838-.544 1.838-1.63 0-1.124-.716-1.63-1.898-1.63H4.1zm0 5.62v3.96h3.798c1.293 0 2.09-.616 2.09-1.99 0-1.352-.835-1.97-2.168-1.97H4.1z"/>
+                            </svg>
+                            <span class="text-xs font-medium hidden md:inline">Behance</span>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/seu-usuario" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="group flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800/80 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all duration-200">
+                            <svg class="w-4 h-4 fill-current group-hover:text-pink-400 transition-colors" viewBox="0 0 24 24">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                            <span class="text-xs font-medium hidden md:inline">Instagram</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© <span id="current-year"></span> • Todos os direitos reservados.</p>
+        <p class="text-slate-600">Dica: clique no nome ou cargo acima para testar seu texto.</p>
+    </footer>
+
+    <!-- Script Embutido para Animações e Interações -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Atualiza o ano automaticamente no rodapé
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Animação suave da barra e contador de progresso
+            const progressBar = document.getElementById('progress-bar');
+            const progressLabel = document.getElementById('progress-label');
+            const targetValue = parseInt(progressBar.getAttribute('data-target') || '78', 10);
+
+            setTimeout(() => {
+                progressBar.style.width = targetValue + '%';
+                
+                let current = 0;
+                const duration = 1100; // ms
+                const stepTime = Math.max(Math.floor(duration / targetValue), 12);
+                
+                const timer = setInterval(() => {
+                    current += 1;
+                    progressLabel.textContent = current + '%';
+                    if (current >= targetValue) {
+                        clearInterval(timer);
+                    }
+                }, stepTime);
+            }, 250);
+
+            // 3. Envio rápido de contato via mailto:
+            const contactForm = document.getElementById('contact-form');
+            const messageInput = document.getElementById('quick-message');
+            const copyBtn = document.getElementById('copy-email-btn');
+            const targetEmail = copyBtn ? copyBtn.getAttribute('data-email') : 'contato@seudominio.com';
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userMsg = messageInput.value.trim();
+                const subject = encodeURIComponent('Contato via Portfólio');
+                const body = encodeURIComponent(
+                    userMsg 
+                        ? `${userMsg}\n\n---\nEnviado pela página do portfólio.` 
+                        : 'Olá! Visitei sua página e gostaria de conversar sobre um projeto.'
+                );
+                window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+            });
+
+            // 4. Copiar e-mail para área de transferência (compatível com iframes e navegadores modernos)
+            const copyFeedback = document.getElementById('copy-feedback');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const emailToCopy = copyBtn.getAttribute('data-email');
+                    
+                    // Fallback seguro com textarea + execCommand para compatibilidade universal
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = emailToCopy;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        copyFeedback.classList.remove('opacity-0');
+                        copyFeedback.classList.add('opacity-100');
+                        setTimeout(() => {
+                            copyFeedback.classList.remove('opacity-100');
+                            copyFeedback.classList.add('opacity-0');
+                        }, 2500);
+                    } catch (err) {
+                        console.error('Não foi possível copiar o e-mail:', err);
+                    } finally {
+                        document.body.removeChild(tempInput);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
